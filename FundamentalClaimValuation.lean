@@ -134,8 +134,8 @@ discounting, endogenous claim-price formation away from
 `par.ph`, and the join of the Stage 1210 state-price
 covariance leg to the canonical distribution (no
 identification of `sel.D` with the Stage 1126 owner claim is
-proved in the base) remain open. Draft, not yet compiled; CI
-is the first compiler. Manifest, lakefile and axiom-log
+proved in the base) remain open. Integrated in the integrated library, compiled in the library; CI
+compiles the integrated library. Manifest, lakefile and axiom-log
 entries follow CI confirmation.
 
 **Not claimed.** That the canonical equilibrium's
@@ -533,6 +533,35 @@ theorem fundamental_witness :
        norm_num [EndogenousFiniteHorizonExistence.stationaryParams]⟩
 
 #print axioms FundamentalClaimValuation.fundamental_witness
+
+/-- **Witness for the pricing characterisation. OPEN headline
+witness.** The concrete infinite equilibrium carries the pricing
+equivalence and positive required distribution. The supplied
+`PricedClaim.dividend_eq` field is not discharged at this
+equilibrium. A concrete `PricedClaim` is therefore OPEN.
+The label stays PARTIAL. -/
+theorem pricing_iff_required_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (eq : FiniteToInfinite.InfiniteEndogenousEquilibrium
+        (P := Unit) par menu b),
+      (FiatNoBubble.Prices (TransversalityNoBubble.sdfOf par 0)
+          (TransversalityNoBubble.claimPrice par menu b eq)
+          (TransversalityNoBubble.dividendOf par menu b eq) ↔
+        ∀ t : ℕ, (eq.sel (t + 1)).D
+          = requiredDividend par 0) ∧
+      0 < requiredDividend par 0 ∧
+      ∀ t : ℕ, 0
+        ≤ TransversalityNoBubble.dividendOf par menu b eq t := by
+  obtain ⟨par, V, menu, b, eq, -, -, hdiv⟩ :=
+    fundamental_witness.1
+  exact ⟨par, menu, b, eq,
+    pricing_iff_required par V menu b eq 0,
+    requiredDividend_pos par V 0, hdiv⟩
+
+#print axioms FundamentalClaimValuation.pricing_iff_required_witness
 
 end FundamentalClaimValuation
 
