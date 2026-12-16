@@ -9,8 +9,8 @@ import Inheritance
 # Ownership transfer and inheritance (Stage 1542)
 
 TEER roadmap 1517--1616, Milestone 33 (1537--1546), productive ownership, Stage 1542: `OwnershipTransferAndInheritance`.
-Separate draft in `workspace/drafts-1517-1616/`; not integrated into the
-formal library, and neighbouring draft stages are prose-cited only, not
+Integrated stage in `workspace/drafts-1517-1616/`; integrated into the
+formal library, and neighbouring stages are prose-cited only, not
 imported. Roadmap requirement: Model transfer, succession, inheritance and asset reallocation.
 
 Overlap: landed `Inheritance` and `ControlInheritance`, and the separate post-wage draft `IntergenerationalProductiveOwnership`, already cover estate division; this file is a bridge/interface layer joining a two-party transfer identity to the landed division formula, not a rival succession model.
@@ -69,10 +69,16 @@ theorem headline (buyer k x : ℝ) (n : ℕ) :
   unfold buyerAfter
   rw [Inheritance.division_closed]
 
+
 theorem witness_concrete :
+    buyerAfter 2 (Inheritance.divide 2 8 2) = 4 ∧
     sellerAfter 10 4 = 6 ∧ buyerAfter 2 4 = 6 ∧
     sellerAfter 10 4 + buyerAfter 2 4 = 12 := by
-  unfold sellerAfter buyerAfter; norm_num
+  have h := headline 2 2 8 2
+  refine ⟨?_, by norm_num [sellerAfter], by norm_num [buyerAfter],
+    by norm_num [sellerAfter, buyerAfter]⟩
+  rw [h]
+  norm_num
 
 #print axioms OwnershipTransferAndInheritance.sellerAfter
 #print axioms OwnershipTransferAndInheritance.buyerAfter
