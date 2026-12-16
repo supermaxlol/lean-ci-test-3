@@ -166,8 +166,8 @@ and Stage 1322's admissible domain, which are drafts not yet
 in the landed tree, so this stage is stated on the Stage
 1254/1256 endogenous state; and finite-horizon existence
 from the kernel as a headline theorem (Stage 1326, fed by
-`equilibrium_from_kernel`). Draft, not yet compiled; CI is
-the first compiler. Manifest, lakefile and axiom-log entries
+`equilibrium_from_kernel`). Integrated in the integrated library, compiled in the library; CI is
+the integrated library build. Manifest, lakefile and axiom-log entries
 follow CI confirmation.
 
 **Not claimed.** That every feasible or domain state is
@@ -1082,6 +1082,35 @@ theorem kernel_nonempty_witness :
     kernel_maximal par menu b Good hGood hs0, hdom, hK, hKc⟩
 
 #print axioms WholeDomainSuccessorClosure.kernel_nonempty_witness
+
+/-- **Headline witness.** Applying `equilibrium_from_kernel` at
+the concrete kernel state gives equilibria at every horizon
+from that state. Stocks are unit. The witness step is
+stationary. A non-constant witness path is OPEN. The label
+stays PARTIAL. -/
+theorem equilibrium_from_kernel_witness :
+    ∃ (par : ComputeEquilibriumParams (Fin 1) (Fin 1) (Fin 1))
+      (menu : GovernanceFeedbackAndAmendment.GovernanceMenu
+        (Fin 1))
+      (b : InvariantDomainAndTruncation.DomainBounds)
+      (s0 : ESCBookBudgetDynamics.EndogenousState (Fin 1) Unit
+        (Fin 1)),
+      s0 ∈ SuccessorViabilityKernel par menu b ∧
+      (∀ T : ℕ, ∃ eq :
+          EndogenousFiniteHorizonExistence.EndogenousEquilibrium
+            (P := Unit) par menu b T, eq.state 0 = s0) ∧
+      s0.K = 1 ∧ s0.Kc = 1 := by
+  obtain ⟨par, V, menu, b, Good, s0, -, hGood, hs0, hbK, hbKc,
+    -, -, -, -, -, -, -, hK, hKc⟩ :=
+    EndogenousFiniteHorizonExistence.equilibrium_witness
+  have hkernel : s0 ∈ SuccessorViabilityKernel par menu b :=
+    kernel_maximal par menu b Good hGood hs0
+  have h := equilibrium_from_kernel par V menu b s0 hkernel hbK
+    hbKc
+  exact ⟨par, menu, b, s0, hkernel, h.1, hK, hKc⟩
+
+#print axioms
+  WholeDomainSuccessorClosure.equilibrium_from_kernel_witness
 
 end WholeDomainSuccessorClosure
 
