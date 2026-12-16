@@ -9,8 +9,8 @@ import CanonicalEconomicState
 # Meaning as information, receiver and valuation (Stage 1507)
 
 Roadmap 1467--1516 (Full Formula), Stage 1507: `MeaningValuation`. This is a
-separate draft for that roadmap; it is not integrated into the formal
-library and it does not claim the neighbouring draft stages, which are
+Integrated stage for that roadmap; it is integrated into the formal
+library and it does not claim the neighbouring stages, which are
 headline in prose only where named. The formula is
 S_{t+1} = T(S_t, Gamma(S_t)) with S_0 in the viability kernel
 V-infinity, the intersection of the finite-horizon approximations
@@ -27,7 +27,7 @@ numbers. The headline landed leg is composed, not re-derived.
 **Supplied:** stated information, receiver capacity and valuation factors.
 **Derived:** the product form, its vanishing conditions, and the NEGATIVE.
 
-**Built on.** `CanonicalEconomicState`, wired into the headline; neighbouring draft stages
+**Built on.** `CanonicalEconomicState`, wired into the headline; neighbouring stages
 1467--1516 are prose-headline only, not imported.
 
 **Status: PARTIAL.** Bridge/interface layer only; the headline is wired to the existing theorem named under Built on, and no duplicate scalar stage is claimed. Joining to measured quantities, where the roadmap requires
@@ -35,6 +35,8 @@ it, is not done in this file and is not claimed.
 
 **Not claimed.** No claim a theory of meaning; only the stated product layer is formalised, the relational account remains open. The witness numbers are
 illustrative stated numbers, not measurements.
+
+**Priority 3 fix.** `meaning_nonneg` is the scalar headline. `meaning_nonneg_receiver_necessary_NEGATIVE` replaces the vanishing-receiver NEGATIVE and drops `h2 : 0 ≤ receiver` only. `witness_concrete` applies the headline. `bridge_witness` applies `meaning_valuation` at the landed witness state. Status remains PARTIAL.
 -/
 
 
@@ -57,11 +59,13 @@ theorem meaning_nonneg {info receiver valuation : ℝ} (h1 : 0 ≤ info)
   unfold meaningValue
   positivity
 
-/-- NEGATIVE: information without a receiver carries no stated meaning value. -/
-theorem info_without_receiver_NEGATIVE :
-    meaningValue 100 0 5 = 0 ∧ (0:ℝ) < 100 := by
-  unfold meaningValue
-  norm_num
+/-- NEGATIVE: `h2 : 0 ≤ receiver` is dropped from `meaning_nonneg`.
+Information and valuation non-negativity hold; meaning fails. -/
+theorem meaning_nonneg_receiver_necessary_NEGATIVE :
+    (0:ℝ) ≤ 100 ∧ (0:ℝ) ≤ 5 ∧ ¬ (0:ℝ) ≤ -1 ∧
+    ¬ (0:ℝ) ≤ meaningValue 100 (-1) 5 := by
+  refine ⟨by norm_num, by norm_num, by norm_num,
+    by norm_num [meaningValue]⟩
 
 theorem meaning_valuation {info receiver valuation : ℝ} (h1 : 0 ≤ info)
     (h2 : 0 ≤ receiver) (h3 : 0 ≤ valuation) {I P J : Type*} (sstate : CanonicalEconomicState.State I P J) :
@@ -74,17 +78,30 @@ theorem meaning_valuation {info receiver valuation : ℝ} (h1 : 0 ≤ info)
   ·
     exact ⟨(CanonicalEconomicState.accessors_eq_fields sstate).1, (CanonicalEconomicState.accessors_eq_fields sstate).2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.1, (CanonicalEconomicState.accessors_eq_fields sstate).2.2.2.1⟩
 
+/-- Witness: `meaning_nonneg` at stated numbers. -/
 theorem witness_concrete :
-    meaningValue 2 3 4 = 24 ∧ 0 ≤ meaningValue 2 3 4 := by
-  unfold meaningValue
-  norm_num
+    (0:ℝ) ≤ meaningValue 2 3 4 ∧ meaningValue 2 3 4 = 24 :=
+  ⟨meaning_nonneg (by norm_num) (by norm_num) (by norm_num),
+    by norm_num [meaningValue]⟩
+
+/-- Bridge witness: `meaning_valuation` at stated numbers and the
+landed witness state. -/
+theorem bridge_witness :
+    ((0:ℝ) ≤ meaningValue 2 3 4 ∧ meaningValue 2 0 4 = 0) ∧
+    (CanonicalEconomicState.capital CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.K ∧
+      CanonicalEconomicState.computeCapacity CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.Kc ∧
+      CanonicalEconomicState.cash CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.cash ∧
+      CanonicalEconomicState.reserve CanonicalEconomicState.witnessState = CanonicalEconomicState.witnessState.stocks.reserve) :=
+  meaning_valuation (by norm_num) (by norm_num) (by norm_num) CanonicalEconomicState.witnessState
 
 #print axioms MeaningValuation.meaningValue
 #print axioms MeaningValuation.meaning_zero_of_no_receiver
 #print axioms MeaningValuation.meaning_nonneg
-#print axioms MeaningValuation.info_without_receiver_NEGATIVE
+#print axioms MeaningValuation.meaning_nonneg_receiver_necessary_NEGATIVE
 #print axioms MeaningValuation.meaning_valuation
 #print axioms MeaningValuation.witness_concrete
+
+#print axioms MeaningValuation.bridge_witness
 
 end
 
