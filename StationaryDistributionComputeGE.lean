@@ -13,6 +13,7 @@ import ComputeTechnologyMarkovShocks
 import StochasticComputeCapitalPolicy
 import StochasticComputeSolvency
 import UnequalPatienceComputeGE
+import StochasticWorkerOwnerGEPartialDepreciation
 
 /-!
 # Stationary distribution of the stochastic compute economy (Stage 1195)
@@ -23,7 +24,7 @@ states (Stage 1110) joined to state-contingent aggregates, giving
 stationary means of output, rent, wages, the compute bill, investment
 and depreciation requirement; the two-state closed form; the long-run
 ownership share; tightness of compute capital from the Stage 1190
-invariant band; and the boundaries — non-uniqueness and
+invariant band; and the boundaries: non-uniqueness and
 non-convergence without ergodicity, and mean reproduction without
 solvency.
 
@@ -32,14 +33,14 @@ Quantifier discipline (wave rule): stationary means are
 is *pathwise* (every history), solvency comparisons use the Stage 1192
 quantifiers, and almost-sure language appears only in
 `share_long_run`, where an ergodic measure on histories is supplied as
-in the Stage 638 family — Wave 5 constructs no such measure.
+in the Stage 638 family: Wave 5 constructs no such measure.
 Ergodicity, where claimed, is supplied, never derived.
 
 **Supplied:** the kernel and its stochasticity, the state-contingent
 aggregate processes (output, rent, wage, compute bill, investment,
-stock; the Stage 1193 equilibrium generating them is not yet landed,
-so they enter as supplied processes and every result is conditional on
-them, as in Stage 1194), the replacement policy and band data, the
+stock; the general theorems take them as supplied processes, and
+`stationary_aggregates_of_stochGE` binds rent, wage, bill and output
+to a Stage 1193 economy), the replacement policy and band data, the
 ergodic measure and return process in `share_long_run`, patience
 weights and initial shares. **Derived:** existence of a stationary law
 and of stationary means with the resource identity in mean,
@@ -94,15 +95,20 @@ laws and means.
 * `mixture_stationary` (stationary-law): convex mixtures of
   stationary laws are laws and stationary (Stage 1047
   `stationary_convex`), and stationary aggregates are affine in the
-  law — non-uniqueness propagates linearly to means.
+  law: non-uniqueness propagates linearly to means.
 * `stationary_not_unique_not_convergent` (NEGATIVE): the flip kernel
   (`p = q = 1`) has a stationary law but no convergence from any
   start off `1 / 2` (Stage 1049 `flip_boundary`), and a reducible
   kernel has two stationary laws giving different aggregate means, so
   it is not an ergodic regime: "the" long-run distribution does not
   exist without an ergodicity hypothesis.
+* `stationary_aggregates_of_stochGE` (composition): for a Stage 1193
+  economy, rent, wage bill, compute bill and output are read at the
+  constant history of each state. Stage 1193 clearing supplies the
+  statewise exhaustion identity. This stage then gives a stationary
+  law for the technology kernel and the factor shares in mean.
 * `mean_reproduction_not_solvency` (NEGATIVE): stationary-mean
-  reproduction coexists with positive insolvent mass — mean
+  reproduction coexists with positive insolvent mass: mean
   investment equals mean requirement while the bad state underinvests
   and is insolvent with mass `1 / 2` (Stage 1192
   `expected_solvent_not_pathwise` lifted). Long-run average balance
@@ -118,18 +124,17 @@ sum), Stage 1190 (`Policy`, `pathKc`, `band_invariant_compute`),
 Stage 1192 (`ExpectedSolvent`, `LawSolvent`, `PathwiseSolvent`,
 `insolventMass`, `expected_solvent_not_pathwise`), Stage 1181
 (`sharePath`, `aggPatience`, `patient_concentration`,
-`no_interior_stationary_unequal`, `stationary_distribution`). The
-Stage 1193 aggregates are supplied, not imported: that stage had not
-landed when this module was drafted.
+`no_interior_stationary_unequal`, `stationary_distribution`), Stage
+1193 (`StochGE`, `outPath`, `clearing_every_history`).
 
 **Status: PARTIAL.** Stationary means over shock states are proved,
 but there is no invariant law for compute capital `Kc` on `ℝ`: band
 tightness is not an invariant distribution, and constructing one needs
 Feller/continuity machinery not in the repo (named open, as in Stage
 1132). Uniqueness and convergence hold only under supplied ergodicity
-hypotheses; no convergence rates beyond the two-state gap; the
-aggregate processes are conditional on the unlanded Stage 1193
-equilibrium.
+hypotheses; no convergence rates beyond the two-state gap. The
+composition theorem binds the aggregates to a supplied Stage 1193
+economy. It does not derive that economy.
 
 **Not claimed.** A capital invariant law on a continuum; uniqueness or
 convergence of the long-run distribution in general; that mean
@@ -201,7 +206,7 @@ theorem stationary_aggregates_exist [Nonempty S] (P : S → S → ℝ)
 
 /-- **Reproduction in mean (stationary-law).** If the state-contingent
 compute stock is stationary in mean under the Stage 1188 outflow
-rates — mean next stock equals mean stock — then mean investment
+rates: mean next stock equals mean stock: then mean investment
 equals mean depreciation requirement. This is an average identity
 only: it does not hold statewise, and it implies neither Stage 1186
 pathwise reproduction nor Stage 1192 pathwise solvency. -/
@@ -275,7 +280,7 @@ theorem two_state_closed_form {p q : ℝ} (h : 0 < p + q) (f : Fin 2 → ℝ) :
 
 /-- **Ownership share in the long run (almost surely, supplied
 ergodic measure).** Under a supplied ergodic measure on histories —
-the Stage 638 interface, not constructed here — the unique highest
+the Stage 638 interface, not constructed here: the unique highest
 long-run log return takes the whole share without contributions
 (`share_one_ae`), and a non-contributor `k` with lower long-run log
 return than `h` vanishes relative to `h` even when other types
@@ -346,7 +351,7 @@ stays in the Stage 1190 invariant band on every history
 (`band_invariant_compute`); under any law, the stationary mean of a
 band-bounded aggregate lies in the band, and in particular the mean
 of the stock itself lies in the band at every date. This is tightness
-stated as band plus bounded means — explicitly not an invariant law
+stated as band plus bounded means: explicitly not an invariant law
 for `Kc` on `ℝ`, which remains open. -/
 theorem band_tightness
     (tech : ComputeTechnologyMarkovShocks.TechShock S)
@@ -439,7 +444,7 @@ theorem mixture_stationary (P : S → S → ℝ) (μ ν : S → ℝ)
 convergent.** The flip kernel (`p = q = 1`) has the stationary law
 `![1 / (1 + 1), 1 / (1 + 1)]` yet the good-state probability converges
 from no start off `1 / 2` (Stage 1049 `flip_boundary`). A reducible
-kernel — the identity on two states — has two stationary laws whose
+kernel: the identity on two states: has two stationary laws whose
 means of the same aggregate are `0` and `1`, so it is not an ergodic
 regime. "The" long-run distribution does not exist without an
 ergodicity hypothesis, which is supplied, never derived. -/
@@ -489,7 +494,7 @@ theorem stationary_not_unique_not_convergent :
     simp at h0
 
 /-- **NEGATIVE: mean reproduction is not solvency (stationary-law vs
-pathwise).** Under the uniform law — stationary for the flip kernel —
+pathwise).** Under the uniform law: stationary for the flip kernel:
 mean investment equals mean depreciation requirement while investment
 in the bad state falls short of requirement, expected cash is
 positive, yet insolvent mass is `1 / 2`, law solvency fails and
@@ -522,6 +527,108 @@ theorem mean_reproduction_not_solvency :
   · unfold StationaryAggregates ComputeTechnologyMarkovShocks.meanUnder
     norm_num [Fin.sum_univ_two]
 
+/-- **Stationary aggregates of a Stage 1193 economy (composition).**
+Rent, wage bill, compute bill and output are read at the constant
+history of each state. Stage 1193 `clearing_every_history` gives the
+statewise factor shares and exhaustion. `stationary_aggregates_exist`
+then gives a stationary law for the technology kernel. The mean
+factor payments exhaust mean output. Each mean factor payment is its
+factor share times mean output. -/
+theorem stationary_aggregates_of_stochGE [Nonempty S] {ι : Type*}
+    [Fintype ι]
+    (E : StochasticWorkerOwnerGEPartialDepreciation.StochGE S ι)
+    {θ p : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hp : 0 < p)
+    (hK : ∀ h t, 0 < E.K h t) (hL : ∀ h t, 0 < E.L h t)
+    (hC : ∀ h t, 0 < E.C h t) :
+    ∃ μ : S → ℝ, MarkovStationary.Law μ ∧
+      InvariantLaws.Stationary E.tech.P μ ∧
+      StationaryAggregates μ
+          (fun s => ComputeAugmentedProduction.rentC (E.tech.A s) E.α E.γ
+              (E.K (fun _ => s) 0) (E.L (fun _ => s) 0)
+              (E.C (fun _ => s) 0) * E.K (fun _ => s) 0)
+        + StationaryAggregates μ
+            (fun s => ComputeAugmentedProduction.wageC (E.tech.A s) E.α E.γ
+                (E.K (fun _ => s) 0) (E.L (fun _ => s) 0)
+                (E.C (fun _ => s) 0) * E.L (fun _ => s) 0)
+        + StationaryAggregates μ
+            (fun s => ComputeAugmentedProduction.rC (E.tech.A s) E.α E.γ
+                (E.K (fun _ => s) 0) (E.L (fun _ => s) 0)
+                (E.C (fun _ => s) 0) * E.C (fun _ => s) 0)
+      = StationaryAggregates μ
+          (fun s => StochasticWorkerOwnerGEPartialDepreciation.outPath
+            E (fun _ => s) 0) ∧
+      StationaryAggregates μ
+          (fun s => ComputeAugmentedProduction.rentC (E.tech.A s) E.α E.γ
+              (E.K (fun _ => s) 0) (E.L (fun _ => s) 0)
+              (E.C (fun _ => s) 0) * E.K (fun _ => s) 0)
+        = E.α * StationaryAggregates μ
+            (fun s => StochasticWorkerOwnerGEPartialDepreciation.outPath
+              E (fun _ => s) 0) ∧
+      StationaryAggregates μ
+          (fun s => ComputeAugmentedProduction.wageC (E.tech.A s) E.α E.γ
+              (E.K (fun _ => s) 0) (E.L (fun _ => s) 0)
+              (E.C (fun _ => s) 0) * E.L (fun _ => s) 0)
+        = (1 - E.α - E.γ) * StationaryAggregates μ
+            (fun s => StochasticWorkerOwnerGEPartialDepreciation.outPath
+              E (fun _ => s) 0) ∧
+      StationaryAggregates μ
+          (fun s => ComputeAugmentedProduction.rC (E.tech.A s) E.α E.γ
+              (E.K (fun _ => s) 0) (E.L (fun _ => s) 0)
+              (E.C (fun _ => s) 0) * E.C (fun _ => s) 0)
+        = E.γ * StationaryAggregates μ
+            (fun s => StochasticWorkerOwnerGEPartialDepreciation.outPath
+              E (fun _ => s) 0) := by
+  have hclear :=
+    StochasticWorkerOwnerGEPartialDepreciation.clearing_every_history
+      E hθ0 hθ1 hp hK hL hC
+  have hrent : ∀ s, ComputeAugmentedProduction.rentC (E.tech.A s) E.α E.γ
+        (E.K (fun _ => s) 0) (E.L (fun _ => s) 0) (E.C (fun _ => s) 0)
+        * E.K (fun _ => s) 0
+      = E.α * StochasticWorkerOwnerGEPartialDepreciation.outPath
+          E (fun _ => s) 0 :=
+    fun s => (hclear.1 (fun _ => s) 0).1
+  have hwage : ∀ s, ComputeAugmentedProduction.wageC (E.tech.A s) E.α E.γ
+        (E.K (fun _ => s) 0) (E.L (fun _ => s) 0) (E.C (fun _ => s) 0)
+        * E.L (fun _ => s) 0
+      = (1 - E.α - E.γ)
+          * StochasticWorkerOwnerGEPartialDepreciation.outPath
+            E (fun _ => s) 0 :=
+    fun s => (hclear.1 (fun _ => s) 0).2.1
+  have hbill : ∀ s, ComputeAugmentedProduction.rC (E.tech.A s) E.α E.γ
+        (E.K (fun _ => s) 0) (E.L (fun _ => s) 0) (E.C (fun _ => s) 0)
+        * E.C (fun _ => s) 0
+      = E.γ * StochasticWorkerOwnerGEPartialDepreciation.outPath
+          E (fun _ => s) 0 :=
+    fun s => (hclear.1 (fun _ => s) 0).2.2.1
+  have hexhaust : ∀ s,
+      ComputeAugmentedProduction.rentC (E.tech.A s) E.α E.γ
+          (E.K (fun _ => s) 0) (E.L (fun _ => s) 0) (E.C (fun _ => s) 0)
+          * E.K (fun _ => s) 0
+        + ComputeAugmentedProduction.wageC (E.tech.A s) E.α E.γ
+            (E.K (fun _ => s) 0) (E.L (fun _ => s) 0) (E.C (fun _ => s) 0)
+            * E.L (fun _ => s) 0
+        + ComputeAugmentedProduction.rC (E.tech.A s) E.α E.γ
+            (E.K (fun _ => s) 0) (E.L (fun _ => s) 0) (E.C (fun _ => s) 0)
+            * E.C (fun _ => s) 0
+      = StochasticWorkerOwnerGEPartialDepreciation.outPath
+          E (fun _ => s) 0 :=
+    fun s => (hclear.1 (fun _ => s) 0).2.2.2
+  obtain ⟨μ, hμ, hstat, hsum, -, -, -⟩ :=
+    stationary_aggregates_exist E.tech.P E.tech.hP _ _ _ _ hexhaust
+  have hmean : ∀ (f : S → ℝ) (a : ℝ),
+      (∀ s, f s = a
+        * StochasticWorkerOwnerGEPartialDepreciation.outPath
+            E (fun _ => s) 0) →
+      StationaryAggregates μ f = a * StationaryAggregates μ
+        (fun s => StochasticWorkerOwnerGEPartialDepreciation.outPath
+          E (fun _ => s) 0) := by
+    intro f a hf
+    unfold StationaryAggregates ComputeTechnologyMarkovShocks.meanUnder
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun s _ => by rw [hf s]; ring
+  exact ⟨μ, hμ, hstat, hsum, hmean _ _ hrent, hmean _ _ hwage,
+    hmean _ _ hbill⟩
+
 end StationaryDistributionComputeGE
 
 #print axioms StationaryDistributionComputeGE.stationary_aggregates_exist
@@ -533,3 +640,4 @@ end StationaryDistributionComputeGE
 #print axioms StationaryDistributionComputeGE.mixture_stationary
 #print axioms StationaryDistributionComputeGE.stationary_not_unique_not_convergent
 #print axioms StationaryDistributionComputeGE.mean_reproduction_not_solvency
+#print axioms StationaryDistributionComputeGE.stationary_aggregates_of_stochGE

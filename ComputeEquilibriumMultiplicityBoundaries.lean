@@ -112,6 +112,10 @@ econometric sampling theory, which is not claimed.
   observables map; existence is a fixed-point property. Neither
   implies the other, exhibited in both directions.
 
+* `log_curvature_saving_rate_not_identified_NEGATIVE`
+  (NEGATIVE): dropping `ρ ≠ 0` makes the saving rate equal at
+  distinct returns. Return identification fails at log curvature.
+
 **Built on.** Stage 1175 (`stationary_unique`), Stage 1184
 (`stationary_unique_aggregates`, `distribution_leg` in prose),
 Stage 1163 (`long_run_aggregate_unique`,
@@ -125,15 +129,24 @@ Stage 1200 (`price_indeterminacy_real`), Stage 1172
 (`theta_endogenous_share`), the saving-rate and stationary
 intensity monotonicity results, Stage 1195 (`mixture_stationary`,
 `stationary_not_unique_not_convergent`), and the many-saver
-boundary/interior ownership results. Stage 1244
-`FiniteHorizonComputeEquilibriumExistence` is not yet landed, so
-the formalism is stated over an abstract equilibrium type with a
-supplied observables map and instantiated at the landed aggregate
-and split results; it slots onto the Stage 1244 equilibrium type
-without restatement once that stage lands.
+boundary/interior ownership results. Stage 1244 is not built on:
+its current headline
+`finite_horizon_equilibrium_of_unsatisfiable_consistency` is
+VACUOUS, its consistency hypothesis is unsatisfiable, and finite
+horizon equilibrium existence there is OPEN. Importing it as a
+dependence would therefore add no usable existence or equilibrium
+object. Dependence on Stage 1244 is OPEN: the formalism here is
+stated over an abstract equilibrium type with a supplied
+observables map and instantiated at the landed aggregate and
+split results, and it can only be bound to a Stage 1244
+equilibrium type once that stage has a repaired, non-vacuous
+form. No Stage 1244 conclusion is cited anywhere in this file.
 
 **Status: PARTIAL.** Exact in-model fibres and identification
-boundaries at the landed results. No sampling or statistical
+boundaries at the landed results. Dependence on Stage 1244 is
+OPEN for the reason stated above: its headline is vacuous and
+existence there is open, so nothing here is a statement about a
+Stage 1244 equilibrium. No sampling or statistical
 identification, no estimator, no claim that the aggregate
 observable list is the empirically available one, and no new
 multiplicity example in the CES/log/overlap families, whose
@@ -634,6 +647,24 @@ theorem identification_not_existence :
     have := h 1 rfl
     norm_num at this
 
+/-- **NEGATIVE: log curvature does not identify the return.**
+The saving-rate leg of `parameter_identification_boundary` needs
+the hypothesis `ρ ≠ 0`. Patience and return positivity are
+retained, and `ρ = 0 < 1`. At `ρ = 0` the saving rate is the same
+at two distinct returns. Return identification fails. -/
+theorem log_curvature_saving_rate_not_identified_NEGATIVE
+    {β m₁ m₂ : ℝ}
+    (_hβ : 0 < β) (_hm₁ : 0 < m₁) (_hm₂ : 0 < m₂) (hne : m₁ ≠ m₂) :
+    CRRAOverlapSaving.srate 0 β m₁
+        = CRRAOverlapSaving.srate 0 β m₂ ∧
+    ¬ (CRRAOverlapSaving.srate 0 β m₁
+        = CRRAOverlapSaving.srate 0 β m₂ → m₁ = m₂) := by
+  have h : ∀ m : ℝ, CRRAOverlapSaving.srate 0 β m = β / (1 + β) := by
+    intro m
+    unfold CRRAOverlapSaving.srate CRRAOverlapSaving.kap
+    simp
+  exact ⟨by rw [h, h], fun himp => hne (himp (by rw [h, h]))⟩
+
 end ComputeEquilibriumMultiplicityBoundaries
 
 #print axioms ComputeEquilibriumMultiplicityBoundaries.observables
@@ -646,3 +677,4 @@ end ComputeEquilibriumMultiplicityBoundaries
 #print axioms ComputeEquilibriumMultiplicityBoundaries.multiplicity_regressions
 #print axioms ComputeEquilibriumMultiplicityBoundaries.multiplicity_not_identification_failure
 #print axioms ComputeEquilibriumMultiplicityBoundaries.identification_not_existence
+#print axioms ComputeEquilibriumMultiplicityBoundaries.log_curvature_saving_rate_not_identified_NEGATIVE
