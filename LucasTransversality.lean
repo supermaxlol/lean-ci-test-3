@@ -455,7 +455,7 @@ theorem hold_beats_bounded_plans_witness :
     by_cases hs' : s' = 0 <;> simp [hs']
   have hπ1 : ∀ s, ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' = 1 := by
     intro s
-    simp [Fin.sum_univ_two]
+    simp
   have hβ : (0 : ℝ) ≤ 1 / 2 := by norm_num
   have hβ1 : (1 : ℝ) / 2 < 1 := by norm_num
   have hmu : ∀ s, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) s := by
@@ -539,7 +539,7 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
     by_cases hs' : s' = 0 <;> simp [hs']
   have hπ1 : ∀ s, ∑ s', (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0) s s' = 1 := by
     intro s
-    simp [Fin.sum_univ_two]
+    simp
   have hβ : (0 : ℝ) ≤ 1 / 2 := by norm_num
   have hβ1 : (1 : ℝ) / 2 < 1 := by norm_num
   have hmu : ∀ s, 0 ≤ (fun _ : Fin 2 => (1 : ℝ)) s := by
@@ -569,7 +569,7 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
     cases h with
     | nil => norm_num [inc, Fin.sum_univ_two]
     | cons s' h' =>
-      simp [inc, List.length_cons, pow_succ] <;> ring_nf
+      simp [inc, List.length_cons, pow_succ] <;> ring_nf <;> norm_num
   have hsg : ∀ (s : Fin 2) (h : List (Fin 2)), (fun t : ℝ => t)
         ((fun (_ : Fin 2) (h : List (Fin 2)) =>
           if h = [] then (4 : ℝ) else 0) s h) ≤
