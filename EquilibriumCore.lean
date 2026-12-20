@@ -131,19 +131,19 @@ theorem witness_not_blocked :
             * (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s →
       (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i x'
         ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-            (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i) ∧
+            ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)) ∧
     (∀ (i : Fin 2), i ∈ Finset.univ → ∀ (s : Fin 2), 0 ≤
       (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i s) ∧
     (∀ (s : Fin 2), ∑ i ∈ Finset.univ, (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i s
       ≤ ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s) ∧
     (∀ (i : Fin 2), i ∈ Finset.univ → (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-        (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)
       ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-        (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i) ∧
+        ((![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i)) ∧
     ∀ (k : Fin 2), k ∈ Finset.univ → ¬ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
-        (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) k
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) k)
       < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
-        (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) k := by
+        ((![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) k) := by
   have hss : ∀ (i : Fin 2) (a b : Fin 2 → ℝ), (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
         < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b → ∀ t : ℝ, 0 < t → t < 1 →
         (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
@@ -166,7 +166,7 @@ theorem witness_not_blocked :
             * (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s →
       (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i x'
         ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-            (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i := by
+            ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i) := by
     intro i x' _ hbud
     fin_cases i <;> simp [Fin.sum_univ_two] at hbud ⊢ <;> linarith
   have hx'0 : ∀ (i : Fin 2), i ∈ Finset.univ → ∀ (s : Fin 2), 0 ≤
@@ -177,9 +177,9 @@ theorem witness_not_blocked :
       ≤ ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s := by
     intro s; fin_cases s <;> norm_num [Fin.sum_univ_two]
   have hweak : ∀ (i : Fin 2), i ∈ Finset.univ → (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-        (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)
       ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-        (![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i := by
+        ((![![1, 2], ![2, 1]] : Fin 2 → Fin 2 → ℝ) i) := by
     intro i _; fin_cases i <;> norm_num
   exact ⟨hss, hns, hp, hopt, hx'0, hfeas, hweak,
     not_blocked _ hss hns _ _ hp _ hopt Finset.univ _ hx'0 hfeas hweak⟩
@@ -206,19 +206,19 @@ theorem not_blocked_NEGATIVE :
             * (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s →
       (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i x'
         ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-            (![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) i) ∧
+            ((![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) i)) ∧
     (∀ (i : Fin 2), i ∈ Finset.univ → ∀ (s : Fin 2), 0 ≤
       (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s) ∧
     (∀ (s : Fin 2), ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s
       ≤ ∑ i ∈ Finset.univ, (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i s) ∧
     (∀ (i : Fin 2), i ∈ Finset.univ → (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-        (![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) i
+        ((![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) i)
       ≤ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i
-        (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i) ∧
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) i)) ∧
     ¬ ∀ (k : Fin 2), k ∈ Finset.univ → ¬ (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
-        (![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) k
+        ((![![1, 1], ![1, 1]] : Fin 2 → Fin 2 → ℝ) k)
       < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) k
-        (![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) k := by
+        ((![![2, 1], ![1, 2]] : Fin 2 → Fin 2 → ℝ) k) := by
   have hss : ∀ (i : Fin 2) (a b : Fin 2 → ℝ), (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
         < (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i b → ∀ t : ℝ, 0 < t → t < 1 →
         (fun (_ : Fin 2) (x : Fin 2 → ℝ) => x 0 + x 1) i a
