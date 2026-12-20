@@ -468,7 +468,7 @@ theorem hold_beats_bounded_plans_witness :
           ((fun _ _ : Fin 2 => (1 : ℝ)) j s' +
             (fun _ _ : Fin 2 => (1 : ℝ)) j s')) := by
     intro j s
-    simp [Fin.sum_univ_two]
+    norm_num [Fin.sum_univ_two]
   have hd0 : ∀ s, (fun _ _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) s =
       (fun _ : Fin 2 => (1 : ℝ)) s := fun s => rfl
   have hbud : ∀ (s : Fin 2) (h : List (Fin 2)),
@@ -482,7 +482,7 @@ theorem hold_beats_bounded_plans_witness :
         ((fun _ _ : Fin 2 => (1 : ℝ)) j s +
           (fun _ _ : Fin 2 => (1 : ℝ)) j s) := by
     intro s h
-    cases h <;> norm_num [inc, Fin.sum_univ_two]
+    cases h <;> simp only [inc, Fin.sum_univ_two] <;> norm_num
   have hsg : ∀ (s : Fin 2) (h : List (Fin 2)), (fun t : ℝ => t)
         ((fun (_ : Fin 2) (_ : List (Fin 2)) => (1 : ℝ)) s h) ≤
       (fun t : ℝ => t) ((fun _ : Fin 2 => (1 : ℝ)) s) +
@@ -552,7 +552,7 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
           ((fun _ _ : Fin 2 => (1 : ℝ)) j s' +
             (fun _ _ : Fin 2 => (1 : ℝ)) j s')) := by
     intro j s
-    simp [Fin.sum_univ_two]
+    norm_num [Fin.sum_univ_two]
   have hd0 : ∀ s, (fun _ _ : Fin 2 => (1 : ℝ)) (0 : Fin 2) s =
       (fun _ : Fin 2 => (1 : ℝ)) s := fun s => rfl
   have hbud : ∀ (s : Fin 2) (h : List (Fin 2)),
@@ -569,7 +569,7 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
     cases h with
     | nil => norm_num [inc, Fin.sum_univ_two]
     | cons s' h' =>
-      simp [inc, Fin.sum_univ_two, List.length_cons, pow_succ] <;> ring_nf
+      simp [inc, List.length_cons, pow_succ] <;> ring_nf
   have hsg : ∀ (s : Fin 2) (h : List (Fin 2)), (fun t : ℝ => t)
         ((fun (_ : Fin 2) (h : List (Fin 2)) =>
           if h = [] then (4 : ℝ) else 0) s h) ≤
@@ -621,7 +621,7 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
             (1 / 2) (fun t : ℝ => t) (fun _ : Fin 2 => (1 : ℝ))
             (fun (_ : Fin 2) (h : List (Fin 2)) => if h = [] then (4 : ℝ) else 0)
             n 0 (s :: h) := by
-        simp [ugap, Fin.sum_univ_two, hh] <;> ring
+        simp [ugap, hh] <;> ring
       rw [hstep]
       linarith
   have hge : ∀ n, 2 ≤ ugap (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0)
@@ -635,7 +635,7 @@ theorem hold_beats_bounded_plans_NEGATIVE_without_hB :
         3 + 1 / 2 * ugap (fun _ s' : Fin 2 => if s' = 0 then (1 : ℝ) else 0)
           (1 / 2) (fun t : ℝ => t) (fun _ : Fin 2 => (1 : ℝ))
           (fun (_ : Fin 2) (h : List (Fin 2)) => if h = [] then (4 : ℝ) else 0) n 0 [0] := by
-      simp [ugap, Fin.sum_univ_two] <;> ring
+      simp [ugap] <;> ring
     rw [hroot]
     linarith
   have hnot_conclusion : ¬ ∃ K,
