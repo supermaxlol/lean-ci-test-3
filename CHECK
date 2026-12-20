@@ -1,4 +1,6 @@
-DerivedNeutrality
-LucasTransversality
-PathUniquenessHetero
-WeightPkReduction
+ContinuumUnique
+GridLimit
+MantelClassical
+OwnershipDynamics
+PerturbedWeight
+WeightPkClosedCap
