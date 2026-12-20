@@ -378,8 +378,12 @@ theorem exists_rest_threshold_NEGATIVE :
         have hdiff : (1 / 4 : ℝ) + 20 * x / (1 + 39 * x) - x =
             (1 + 115 * x - 156 * x ^ 2) / (4 * (1 + 39 * x)) := by
           have h2 : (1 : ℝ) + 39 * x ≠ 0 := by linarith [hx.1]
-          field_simp
-          ring
+          have hc : (20 * x / (1 + 39 * x)) * (4 * (1 + 39 * x)) = 80 * x := by
+            calc (20 * x / (1 + 39 * x)) * (4 * (1 + 39 * x))
+                = ((20 * x / (1 + 39 * x)) * (1 + 39 * x)) * 4 := by ring
+              _ = 80 * x := by rw [div_mul_cancel₀ _ h2]; ring
+          rw [eq_div_iff (mul_ne_zero (by norm_num) h2)]
+          linear_combination hc
         have hpos : (0 : ℝ) < (1 + 115 * x - 156 * x ^ 2) / (4 * (1 + 39 * x)) := by
           apply div_pos _ (by linarith [hx.1])
           nlinarith [mul_nonneg hx.1 (sub_nonneg.2 hlt.le)]
@@ -407,6 +411,8 @@ theorem exists_rest_threshold_NEGATIVE :
         have h1 : (1 : ℝ) + x ≠ 0 := by linarith [hx.1]
         have h2 : (10 : ℝ) - 9 * x ≠ 0 := by linarith [hx.2]
         field_simp
+        ring_nf
+        rw [show (20 : ℝ) - x * 18 = 2 * (10 - x * 9) by ring, mul_inv_rev]
         ring
       have hF : F 1 (1 / 2) (thr (1 / 2) 20) 2 1 x =
           (2 * x / (1 + x) + 1 / 4 + (x / (10 - 9 * x)) / 2) / 2 := by
@@ -418,8 +424,18 @@ theorem exists_rest_threshold_NEGATIVE :
         have h1 : (1 : ℝ) + x ≠ 0 := by linarith [hx.1]
         have h2 : (9 : ℝ) * x - 10 ≠ 0 := by linarith [hx.2]
         have h3 : (10 : ℝ) - 9 * x ≠ 0 := by linarith [hx.2]
-        field_simp
-        ring
+        have hc1 : (2 * x / (1 + x)) * (4 * (1 + x) * (9 * x - 10)) =
+            8 * x * (9 * x - 10) := by
+          calc (2 * x / (1 + x)) * (4 * (1 + x) * (9 * x - 10))
+              = ((2 * x / (1 + x)) * (1 + x)) * (4 * (9 * x - 10)) := by ring
+            _ = 8 * x * (9 * x - 10) := by rw [div_mul_cancel₀ _ h1]; ring
+        have hc2 : ((x / (10 - 9 * x)) / 2) * (4 * (1 + x) * (9 * x - 10)) =
+            -2 * x * (1 + x) := by
+          calc ((x / (10 - 9 * x)) / 2) * (4 * (1 + x) * (9 * x - 10))
+              = ((x / (10 - 9 * x)) * (10 - 9 * x)) * (-2 * (1 + x)) := by ring
+            _ = -2 * x * (1 + x) := by rw [div_mul_cancel₀ _ h3]; ring
+        rw [eq_div_iff (mul_ne_zero (mul_ne_zero (by norm_num) h1) h2)]
+        linear_combination -hc1 - hc2
       have hpos : (0 : ℝ) <
           (72 * x ^ 3 - 87 * x ^ 2 + 3 * x + 10) / (4 * (1 + x) * (9 * x - 10)) := by
         apply div_pos_of_neg_of_neg

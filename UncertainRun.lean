@@ -212,16 +212,16 @@ theorem stage427_negative_drop_path_agreement :
       fun _ : Unit => by norm_num
     let X : Fin 2 → ℕ → Inputs (Fin 2) Unit Unit :=
       fun (ω : Fin 2) (_ : ℕ) =>
-        { stage427Inputs with nextReserve := fun _ : Unit => ![(5 : ℝ), 7] ω }
+        { stage427Inputs with
+          nextReserve := fun _ : Unit => ![(5 : ℝ), 7] ω,
+          nextReserve_nonneg := fun _ : Unit => by fin_cases ω <;> norm_num }
     pathRun hN X stage427State 0 1 ≠ pathRun hN X stage427State 1 1 := by
   intro hN X heq
   have hres := congrArg
     (fun s : State (Fin 2) Unit (fun _ : Unit => (6 : ℝ)) => s.reserve ()) heq
   have e0 : (pathRun hN X stage427State 0 1).reserve () = 5 := by
-    dsimp only
     simp [pathRun, CanonicalState.run, CanonicalState.step]
   have e1 : (pathRun hN X stage427State 1 1).reserve () = 7 := by
-    dsimp only
     simp [pathRun, CanonicalState.run, CanonicalState.step]
   rw [e0, e1] at hres
   norm_num at hres
